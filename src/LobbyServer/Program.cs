@@ -1,5 +1,4 @@
 using System.Net;
-using System.Reflection;
 using System.Threading.RateLimiting;
 using LobbyServer;
 using LobbyServer.Diplomat;
@@ -11,7 +10,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using UdpListenerService = LobbyServer.Domain.Services.UdpListenerService;
 
 var builder = WebApplication.CreateBuilder(args);
-var currentVersion = (Assembly.GetEntryAssembly()?.GetName().Version ?? new Version()).ToString(3);
+var currentVersion = typeof(Routes).Assembly.GetInformationalVersion();
 var currentName = builder.Environment.ApplicationName;
 var fullName = $"{builder.Environment.ApplicationName} - API v{currentVersion}";
 Console.Title = fullName;

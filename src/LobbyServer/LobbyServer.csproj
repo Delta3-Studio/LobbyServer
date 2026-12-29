@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <MinVerTagPrefix>v</MinVerTagPrefix>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,16 +23,11 @@
     </Content>
   </ItemGroup>
 
-  <!--
-    Commits after a release tag: MinVer uses the next patch with the default pre-release (e.g. 0.0.2-alpha.0.3).
-    Drops that pre-release (0.0.2); a pre-release written on the tag itself (v1.0.0-beta.1) is kept.
-  -->
-  <Target Name="StripDefaultPreRelease" AfterTargets="MinVer" Condition="$(MinVerPreRelease.StartsWith('alpha.0'))">
+  <Target Name="StripPreRelease" AfterTargets="MinVer" Condition="'$(MinVerVersion)' != ''">
     <PropertyGroup>
       <Version>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch)</Version>
       <PackageVersion>$(Version)</PackageVersion>
       <InformationalVersion>$(Version)</InformationalVersion>
-      <InformationalVersion Condition="'$(MinVerBuildMetadata)' != ''">$(Version)+$(MinVerBuildMetadata)</InformationalVersion>
     </PropertyGroup>
   </Target>
 </Project>

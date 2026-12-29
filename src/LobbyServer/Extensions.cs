@@ -1,6 +1,7 @@
 global using PeerId = System.Guid;
 global using EntryToken = System.Guid;
 using System.Diagnostics.CodeAnalysis;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -46,6 +47,11 @@ public static partial class Extensions
         new JsonIPAddressConverter(),
         new JsonIPEndPointConverter(),
     ];
+
+    public static string GetInformationalVersion(this Assembly assembly) =>
+        assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+        ?? assembly.GetName().Version?.ToString()
+        ?? "0.0.0";
 }
 
 public sealed class ProblemBuilder

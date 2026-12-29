@@ -10,11 +10,11 @@ public static class Routes
 {
     public static void MapRoutes(WebApplication app)
     {
-        app.MapGet("info", (EndpointProvider endpoint, HttpContext context) =>
-            new RemoteInfo(endpoint.GetClientIP(), context.Connection.RemoteIpAddress));
-
         MapLobby(app);
         MapEntry(app);
+        app.MapGet("version", () => typeof(Routes).Assembly.GetInformationalVersion());
+        app.MapGet("info", (EndpointProvider endpoint, HttpContext context) =>
+            new RemoteInfo(endpoint.GetClientIP(), context.Connection.RemoteIpAddress));
     }
 
     static void MapLobby(WebApplication app)
