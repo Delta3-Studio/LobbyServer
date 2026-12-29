@@ -1,19 +1,37 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Backdash.Utils" Version="0.6.22-preview"/>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.1"/>
+    <PackageReference Include="MinVer" Version="8.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\.dockerignore">
+      <Link>.dockerignore</Link>
+    </Content>
+  </ItemGroup>
+
+  <!--
+    Commits after a release tag: MinVer uses the next patch with the default pre-release (e.g. 0.0.2-alpha.0.3).
+    Drops that pre-release (0.0.2); a pre-release written on the tag itself (v1.0.0-beta.1) is kept.
+  -->
+  <Target Name="StripDefaultPreRelease" AfterTargets="MinVer" Condition="$(MinVerPreRelease.StartsWith('alpha.0'))">
     <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <Nullable>enable</Nullable>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+      <Version>$(MinVerMajor).$(MinVerMinor).$(MinVerPatch)</Version>
+      <PackageVersion>$(Version)</PackageVersion>
+      <InformationalVersion>$(Version)</InformationalVersion>
+      <InformationalVersion Condition="'$(MinVerBuildMetadata)' != ''">$(Version)+$(MinVerBuildMetadata)</InformationalVersion>
     </PropertyGroup>
-
-    <ItemGroup>
-      <PackageReference Include="Backdash.Utils" Version="0.6.22-preview" />
-      <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.0" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Content Include="..\..\.dockerignore">
-        <Link>.dockerignore</Link>
-      </Content>
-    </ItemGroup>
+  </Target>
 </Project>

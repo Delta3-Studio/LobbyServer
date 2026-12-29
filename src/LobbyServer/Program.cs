@@ -83,7 +83,7 @@ await app.RunAsync();
 
 return;
 
-void ConfigureRateLimit(RateLimiterOptions options)
+static void ConfigureRateLimit(RateLimiterOptions options)
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
